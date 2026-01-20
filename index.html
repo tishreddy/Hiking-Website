@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrailBlazer - Hiking Website</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏔️</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(44, 62, 80, 0.6), rgba(39, 174, 96, 0.5)),
+                        url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .splash-container {
+            text-align: center;
+            padding: 3rem;
+            max-width: 750px;
+            background: rgba(44, 62, 80, 0.85);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1.2s ease;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #ecf0f1;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.8s ease;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .intro-text {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            color: #ecf0f1;
+            line-height: 1.8;
+            animation: fadeIn 2s ease;
+            text-align: left;
+            padding: 0 1rem;
+        }
+
+        .intro-text strong {
+            color: #e67e22;
+            font-weight: 600;
+        }
+        
+        .course-info {
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            color: rgba(236, 240, 241, 0.9);
+            font-style: italic;
+            animation: fadeIn 2.2s ease;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .course-info .highlight {
+            color: #e67e22;
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+            animation: fadeInUp 2.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.6);
+            background: #d35400;
+        }
+        
+        .cta-button i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-button:hover i {
+            transform: translateX(5px);
+        }
+        
+        .project-goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeIn 2.6s ease;
+        }
+        
+        .goal {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .goal:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .goal-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #e67e22;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+        
+        .goal-text {
+            font-size: 0.9rem;
+            color: #ecf0f1;
+            font-weight: 400;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @media (max-width: 768px) {
+            .splash-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            h1 { 
+                font-size: 2.5rem; 
+            }
+            
+            .logo { 
+                font-size: 3.5rem; 
+            }
+            
+            .tagline { 
+                font-size: 1.1rem; 
+            }
+
+            .intro-text {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .project-goals {
+                gap: 1rem;
+            }
+            
+            .goal {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container">
+        <span class="logo">🏔️</span>
+        <h1>TrailBlazer</h1>
+        <p class="tagline">A User Experience Design Journey</p>
+        
+        <div class="intro-text">
+            Welcome! We created <strong>TrailBlazer</strong> as part of our IMY 320 project, with the goal of designing a <strong>frontend-only online hobby store</strong> centered around the hiking community. This project allowed us to explore and apply various <strong>UX design principles</strong>, conduct user research, and build a cohesive prototype that connects hikers with gear, trails, and a vibrant community.
+        </div>
+
+        <a href="html/landingPage.html" class="cta-button">
+            Explore the Website <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+</body>
+</html>
